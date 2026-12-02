@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Firehouse Exchange">
+  <rect width="32" height="32" rx="7" fill="#1C3330"/>
+  <path fill="#F3EFE6" d="M10 14.5V25h12V14.5a6 6 0 0 0-12 0z"/>
+  <rect x="10" y="18" width="12" height="7" fill="#F3EFE6"/>
+  <circle cx="18.2" cy="20.2" r="1.35" fill="#9C3412"/>
+</svg>

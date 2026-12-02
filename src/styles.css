@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f3efe6;
+  --color-ink: #1a1814;
+  --color-station: #1c3330;
+  --color-ember: #9c3412;
+  --color-muted: #6f675e;
+  --color-line: #d8d1c5;
+  --font-display: "Fraunces", "Iowan Old Style", Palatino, serif;
+  --font-sans: "Figtree", "Avenir Next", system-ui, sans-serif;
+  --font-sign: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --font-serif: "Libre Baskerville", Georgia, serif;
+  --radius-sm: 2px;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-station);
+    color: var(--color-paper);
+  }
+}
+
+@layer utilities {
+  .font-sign {
+    font-family: var(--font-sign);
+  }
+
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+}
