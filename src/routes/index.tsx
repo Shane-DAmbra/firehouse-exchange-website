@@ -161,21 +161,19 @@ function Home() {
       </header>
 
       <section id="home" className="relative h-[calc(100svh-10.75rem)] min-h-[480px] bg-black">
+        <h1 className="sr-only">Firehouse Exchange</h1>
         <img
           src="/bay.jpg"
-          alt="Two fire engines coming out of the apparatus bay doors"
-          className="h-full w-full object-cover object-[center_42%]"
+          alt="Two fire engines with code lights on, coming out of the apparatus bay doors"
+          className="h-full w-full object-cover object-center"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/35" />
-        <div className="absolute inset-x-0 top-[7%] px-4 text-center sm:top-[9%]">
-          <h1 className="font-sign text-[12vw] leading-none font-semibold tracking-[0.08em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] sm:text-7xl lg:text-8xl">
-            FIREHOUSE EXCHANGE
-          </h1>
-          <p className="mt-2 text-[10px] tracking-[0.18em] text-white/90 sm:text-xs">{CITY_LINE[city]}</p>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
+        <div className="absolute bottom-[12%] left-[6%] max-w-[18rem] sm:max-w-xl">
+          <p className="text-[10px] tracking-[0.16em] text-white/90 sm:text-xs">{CITY_LINE[city]}</p>
+          <p className="font-serif mt-2 text-3xl leading-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)] sm:text-5xl">
+            Where the fire family connects
+          </p>
         </div>
-        <p className="font-serif absolute bottom-[14%] left-[6%] max-w-[16rem] text-3xl leading-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)] sm:max-w-md sm:text-5xl">
-          Where the fire family connects
-        </p>
       </section>
 
       <section className="bg-black">
