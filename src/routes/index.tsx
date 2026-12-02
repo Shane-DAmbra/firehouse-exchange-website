@@ -163,7 +163,7 @@ function Home() {
       <section id="home" className="relative h-[calc(100svh-10.75rem)] min-h-[480px] bg-black">
         <h1 className="sr-only">Firehouse Exchange</h1>
         <img
-          src="/bay.jpg?v=3"
+          src="/bay.jpg?v=4"
           alt="Two fire engines with code lights on, coming out of the apparatus bay doors"
           className="h-full w-full object-cover object-center"
         />
