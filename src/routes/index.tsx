@@ -6,9 +6,9 @@ const NAV = [
   { id: "kitchen", label: "In the Kitchen" },
   { id: "job", label: "The job" },
   { id: "rentals", label: "Rentals" },
-  { id: "exchange", label: "Exchange" },
+  { id: "exchange", label: "Marketplace" },
   { id: "vendors", label: "Vendors" },
-  { id: "boards", label: "Boards" },
+  { id: "boards", label: "Station boards" },
   { id: "fitness", label: "Physical fitness" },
   { id: "mental", label: "Mental fitness" },
   { id: "baby", label: "Baby exchange" },
@@ -26,6 +26,33 @@ const CITIES = [
 ] as const;
 
 type City = (typeof CITIES)[number];
+
+const PHOTOS = [
+  {
+    id: "kitchen",
+    label: "In the Kitchen",
+    src: "/kitchen.jpg",
+    alt: "Sliced steak with herb butter, garlic bread, and a spinach salad",
+  },
+  {
+    id: "rentals",
+    label: "Rentals",
+    src: "/rentals.jpg",
+    alt: "Oceanfront balcony at sunset with chairs looking over the beach",
+  },
+  {
+    id: "exchange",
+    label: "Marketplace",
+    src: "/marketplace.jpg",
+    alt: "A cobblestone street market with produce, flowers, and stone shops",
+  },
+  {
+    id: "boards",
+    label: "Station boards",
+    src: "/boards.jpg",
+    alt: "The Station Boards mark, a helmet, and a mug on a firehouse bench",
+  },
+] as const;
 
 const CITY_LINE: Record<City, string> = {
   Everywhere: "SOUTH BAY FIRE FAMILY",
@@ -151,22 +178,36 @@ function Home() {
         </p>
       </section>
 
+      <section className="bg-black">
+        {PHOTOS.map((photo) => (
+          <article key={photo.id} id={photo.id} className="scroll-mt-28 border-t border-white/10">
+            <img src={photo.src} alt={photo.alt} className="max-h-[78vh] w-full object-cover" />
+            <div className="mx-auto flex max-w-6xl items-baseline justify-between gap-4 px-4 py-4 sm:px-6">
+              <h2 className="text-xl font-medium">{photo.label}</h2>
+              <p className="text-xs tracking-[0.16em] text-white/60 uppercase">{city}</p>
+            </div>
+          </article>
+        ))}
+      </section>
+
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {NAV.filter((item) => item.id !== "home").map((item) => (
-            <li key={item.id} id={item.id} className="scroll-mt-28">
-              <button
-                type="button"
-                onClick={() => go(item.id)}
-                className={`w-full rounded-md border px-4 py-4 text-left ${
-                  section === item.id ? "border-[#e4570e] bg-[#1a1a1a]" : "border-white/10 bg-[#141414]"
-                }`}
-              >
-                <span className="block text-base font-medium">{item.label}</span>
-                <span className="mt-1 block text-xs tracking-wide text-white/55 uppercase">{city}</span>
-              </button>
-            </li>
-          ))}
+          {NAV.filter((item) => item.id !== "home" && !PHOTOS.some((photo) => photo.id === item.id)).map(
+            (item) => (
+              <li key={item.id} id={item.id} className="scroll-mt-28">
+                <button
+                  type="button"
+                  onClick={() => go(item.id)}
+                  className={`w-full rounded-md border px-4 py-4 text-left ${
+                    section === item.id ? "border-[#e4570e] bg-[#1a1a1a]" : "border-white/10 bg-[#141414]"
+                  }`}
+                >
+                  <span className="block text-base font-medium">{item.label}</span>
+                  <span className="mt-1 block text-xs tracking-wide text-white/55 uppercase">{city}</span>
+                </button>
+              </li>
+            ),
+          )}
         </ul>
       </section>
     </div>
